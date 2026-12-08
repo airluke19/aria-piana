@@ -8,6 +8,8 @@ Valori in µg/m³, con finestra e sorgente. Nessun indice sintetico, nessun dato
 Servono Docker e Docker Compose.
 
 ```sh
+git clone https://github.com/airluke19/aria-piana.git
+cd aria-piana
 cp .env.example .env
 # compilare POSTGRES_PASSWORD, WEB_DB_PASSWORD, ADMIN_TOKEN (openssl rand -hex 24)
 docker compose up -d --build
@@ -104,4 +106,9 @@ Regole di calcolo e soglie: vista `/metodo`.
 
 ARPAT Toscana (API open data CC BY; per l'archivio validato la licenza non è indicata nella pagina),
 OpenStreetMap (ODbL), Wikidata (CC0).
-Codice: licenza MIT.
+
+## Licenza
+
+Il codice è libero e gratuito, con licenza [MIT](LICENSE): si può usare, copiare, modificare e ridistribuire.
+La licenza MIT riguarda solo il codice. I dati e le mappe restano delle rispettive fonti, con le loro condizioni:
+non sono inclusi nel repository, li scarica chi installa l'applicazione.
