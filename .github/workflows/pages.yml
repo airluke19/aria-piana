@@ -8,6 +8,9 @@ on:
     - cron: "15 6,13 * * *" # UTC: mattina e primo pomeriggio
   workflow_dispatch:
 
+env:
+  COMPOSE_FILE: compose.yaml:compose.pages.yaml
+
 permissions:
   contents: read
   pages: write
@@ -31,6 +34,12 @@ jobs:
           for name in POSTGRES_PASSWORD WEB_DB_PASSWORD; do
             sed -i "s/^$name=.*/$name=$(openssl rand -hex 24)/" .env
           done
+
+      # Il sito ARPAT rifiuta i server di GitHub: l'archivio validato è la copia degli originali allegata al repository.
+      - name: Archivio validato
+        run: |
+          mkdir archivio
+          curl -fsSL "https://github.com/${{ github.repository }}/releases/download/archivio-arpat/archivio-arpat.tar" | tar -x -C archivio
 
       # Il database della volta prima evita di riscaricare da ARPAT tutto l'archivio.
       - uses: actions/cache@v4

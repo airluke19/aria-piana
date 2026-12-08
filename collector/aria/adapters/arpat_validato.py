@@ -4,9 +4,11 @@ PM10 e PM2.5 sono medie giornaliere; NO2 è la media oraria, con l'ora di fine m
 I collegamenti si leggono dalla pagina indice: i nuovi anni compaiono senza modifiche al codice.
 """
 import io
+import json
 import re
 import zipfile
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 from .. import db
 from ..rollup import day_start_utc
@@ -92,14 +94,29 @@ def _store(conn, province: str, year: int, url: str, rows: list[tuple]) -> None:
     )
 
 
-def run(conn, settings, today: date) -> tuple[int, str]:
+def sources(conn, settings):
+    """Collegamenti per (provincia, anno) e funzione che restituisce lo ZIP.
+
+    Con ARPAT_ARCHIVE_DIR si leggono copie originali già scaricate, descritte da manifest.json:
+    serve dove il sito ARPAT rifiuta le richieste, come sui server di GitHub.
+    """
+    if settings.archive_dir:
+        folder = Path(settings.archive_dir)
+        manifest = json.loads((folder / "manifest.json").read_text())
+        links = {key: url for url in manifest.values() for key in parse_links(url)}
+        return links, lambda province, year: (folder / f"{province}_{year}.zip").read_bytes()
     agent = settings.user_agent or "AriaPiana/0.1"
+    links = parse_links(get_bytes(conn, "arpat_validato", INDEX, None, agent).decode("utf-8", "replace"))
+    return links, lambda province, year: get_bytes(conn, "arpat_validato", links[(province, year)], None, agent)
+
+
+def run(conn, settings, today: date) -> tuple[int, str]:
     stations = conn.execute("SELECT name, province_code FROM stations WHERE source = 'arpat'").fetchall()
     if not stations:
         raise AdapterError("anagrafica stazioni non ancora caricata")
     provinces = {province for _, province in stations}
     done = set(conn.execute("SELECT province_code, year FROM certified_years").fetchall())
-    links = parse_links(get_bytes(conn, "arpat_validato", INDEX, None, agent).decode("utf-8", "replace"))
+    links, fetch = sources(conn, settings)
     if not links:
         raise AdapterError("schema non conforme: nessun archivio nella pagina indice", 200)
     wanted = sorted((p, y) for p, y in links
@@ -110,8 +127,7 @@ def run(conn, settings, today: date) -> tuple[int, str]:
 
     downloads = []
     for province, year in wanted:  # prima si scarica tutto, poi si scrive in un'unica transazione
-        url = links[(province, year)]
-        downloads.append((province, year, url, get_bytes(conn, "arpat_validato", url, None, agent)))
+        downloads.append((province, year, links[(province, year)], fetch(province, year)))
 
     written = 0
     try:
