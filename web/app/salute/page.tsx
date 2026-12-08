@@ -14,7 +14,7 @@ export default function Salute() {
   const { data, updatedAt, error } = useLive<Health>("/api/health");
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">Salute</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Stato dei dati</h1>
       <div className="mt-2"><Status updatedAt={updatedAt} error={error} /></div>
       {data ? (
         <>

@@ -3,6 +3,11 @@
 Monitoraggio civico della qualità dell'aria per tutti i comuni delle province di Firenze, Pistoia e Prato (68).
 Valori in µg/m³, con finestra e sorgente. Nessun indice sintetico, nessun dato dai camini.
 
+## Sito pubblico
+
+https://airluke19.github.io/aria-piana/ è una copia fissa, rigenerata ogni giorno da
+`.github/workflows/pages.yml`. GitHub sospende i lavori pianificati dopo 60 giorni senza attività nel repository.
+
 ## Avvio
 
 Servono Docker e Docker Compose.
@@ -85,8 +90,7 @@ Regole di calcolo e soglie: vista `/metodo`.
 ## Limiti noti (verifica dell'8 dicembre 2026)
 
 - **Dati certificati**: archivio orario/giornaliero di
-  `https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari/` (nessuna licenza indicata nella pagina:
-  verificarla prima di ripubblicare i dati). L'archivio è riletto ogni giorno solo per gli anni nuovi: una
+  `https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari/` (vedi la licenza in Fonti). L'archivio è riletto ogni giorno solo per gli anni nuovi: una
   revisione di un anno già caricato richiede di cancellarne la riga in `certified_years`.
 - **Confronto con gli indicatori ufficiali** (PM10, medie annue 2018-2025): 156 su 168 coincidono; 12 differiscono
   di 1 µg/m³ dalla tabella ARPAT, soprattutto nel 2025. Causa non verificata; nessun confronto con i limiti cambia.
@@ -104,7 +108,9 @@ Regole di calcolo e soglie: vista `/metodo`.
 
 ## Fonti
 
-ARPAT Toscana (API open data CC BY; per l'archivio validato la licenza non è indicata nella pagina),
+ARPAT Toscana: né l'API né la pagina dell'archivio validato dichiarano una licenza propria, quindi i dati sono
+riusati secondo le [note legali](https://www.arpat.toscana.it/note-legali/), CC BY-NC-SA 4.0: attribuzione, senza
+fini commerciali, stessa licenza.
 OpenStreetMap (ODbL), Wikidata (CC0).
 
 ## Licenza

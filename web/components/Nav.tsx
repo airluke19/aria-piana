@@ -54,7 +54,7 @@ const MORE = [
 ] as const;
 
 export function Nav() {
-  const path = usePathname();
+  const path = usePathname().replace(/(.)\/$/, "$1");
   const theme = useTheme();
   const other = theme === "dark" ? "light" : "dark";
   const sheet = useRef<HTMLDialogElement>(null);
