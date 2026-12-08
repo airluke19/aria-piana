@@ -13,7 +13,7 @@ import { Segmented, Status } from "@/components/ui";
 import { selectionQuery, useChoice, type Choice } from "@/components/useChoice";
 import { useLive } from "@/components/useLive";
 import { Where } from "@/components/Where";
-import {
+import { atPlace,
   POLLUTANTS, POLLUTANT_LABEL, PROVINCE_LABEL, REGIME_LABEL, SOURCE_LABEL, THRESHOLDS, fmtDay, fmtLongDay, fmtTime,
   fmtValue, pointName, validationLabel,
   type Overview,
@@ -34,7 +34,7 @@ export default function Home() {
     <>
       <section className="rounded-[28px] bg-brand px-5 py-6 text-white md:px-8 md:py-8" aria-labelledby="titolo">
         <h1 id="titolo" className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight md:text-5xl">
-          Che aria si respira {current?.place ? `a ${current.place.name}` : `in provincia di ${PROVINCE_LABEL[choice.province]}`}?
+          Che aria si respira {current?.place ? atPlace(current.place.name) : `in provincia di ${PROVINCE_LABEL[choice.province]}`}?
         </h1>
         <p className="mt-2 max-w-2xl text-base leading-relaxed">
           Le misure delle centraline ARPAT, spiegate: com&apos;è andata negli ultimi giorni e quante volte si sono superati i limiti.
@@ -161,7 +161,7 @@ function Board({
         <p className="mb-3 px-2 text-sm text-muted">
           Ogni numero viene da uno di questi punti. Toccare un punto per vederne l&apos;andamento.
         </p>
-        <Where data={data} regime={choice.regime} selected={station?.id ?? null} onSelect={onSelect} />
+        <Where data={data} selected={station?.id ?? null} onSelect={onSelect} />
       </section>
     </>
   );

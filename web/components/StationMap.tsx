@@ -9,8 +9,9 @@ type Leaflet = typeof import("leaflet");
 
 /** Mappa dei punti di misura. Le tessere arrivano da openstreetmap.org. */
 export function StationMap({
-  stations, place, selected, onSelect,
+  stations, place, selected, onSelect, colors,
 }: {
+  colors: Record<string, string>;
   stations: Station[];
   place: Place | null;
   selected: string | null;
@@ -53,25 +54,25 @@ export function StationMap({
     const { L, map: instance, layer } = map.current;
     layer.clearLayers();
     const points: [number, number][] = stations.map((s) => [s.lat, s.lon]);
+    if (place) {
+      points.push([place.lat, place.lon]);
+      const label = document.createElement("span");
+      label.textContent = place.name;
+      L.circleMarker([place.lat, place.lon], { radius: 16, color: palette.official, weight: 2, dashArray: "4 4", fillOpacity: 0, interactive: false })
+        .bindTooltip(label, { permanent: true, direction: "top" })
+        .addTo(layer);
+    }
     for (const s of stations) {
       const marker = L.circleMarker([s.lat, s.lon], {
         radius: s.id === selected ? 11 : 8,
         color: s.id === selected ? "#000" : "#fff",
         weight: 2,
-        fillColor: s.tier === "official" ? palette.official : palette.civic,
+        fillColor: colors[s.id],
         fillOpacity: 1,
       });
       const label = document.createElement("span");
       label.textContent = pointName(s);
       marker.bindTooltip(label).on("click", () => select.current(s.id)).addTo(layer);
-    }
-    if (place) {
-      points.push([place.lat, place.lon]);
-      const label = document.createElement("span");
-      label.textContent = place.name;
-      L.circleMarker([place.lat, place.lon], { radius: 6, color: palette.over, weight: 3, fillOpacity: 0 })
-        .bindTooltip(label, { permanent: true, direction: "top" })
-        .addTo(layer);
     }
     // Si inquadra di nuovo solo quando cambia l'insieme dei punti, non a ogni aggiornamento.
     const key = points.join("|");
@@ -79,7 +80,7 @@ export function StationMap({
       fitted.current = key;
       instance.fitBounds(points, { padding: [32, 32], maxZoom: 13, animate: false });
     }
-  }, [ready, stations, place, selected, palette]);
+  }, [ready, stations, place, selected, palette, colors]);
 
   return <div ref={node} className="relative z-0 h-72 w-full overflow-hidden rounded-[20px] md:h-96" aria-label="Mappa dei punti di misura" />;
 }

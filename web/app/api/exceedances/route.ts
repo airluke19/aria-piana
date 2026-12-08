@@ -14,13 +14,14 @@ export function GET(request: NextRequest) {
     const selection = await resolveSelection(await listPlaces(), params);
     const cells = await rows<Exceedances["cells"][number]>(
       `SELECT extract(year FROM r.day_local)::int AS year, s.id AS "stationId", s.name,
+              coalesce((SELECT p.name FROM places p WHERE p.id = s.place_id), initcap(s.comune), '') AS comune,
               count(*)::int AS "validDays", avg(r.mean_ugm3) AS mean,
               count(*) FILTER (WHERE r.mean_ugm3 > $3::float8)::int AS "overLaw",
               count(*) FILTER (WHERE r.mean_ugm3 > $4::float8)::int AS "overEu"
        FROM station_rollups r JOIN stations s ON s.id = r.station_id
        WHERE s.tier = 'official' AND r.pollutant = $1 AND r.qc_status = 'valid' AND r.rule_version = $2
-         AND ($5::text[] IS NULL OR s.id = ANY($5))
-       GROUP BY 1, 2, 3 ORDER BY 1 DESC, 3`,
+         AND CASE WHEN $5::text[] IS NULL THEN s.province_code IN ('FI', 'PT', 'PO') ELSE s.id = ANY($5) END
+       GROUP BY s.id, 1 ORDER BY 1 DESC, 3`,
       [pollutant, RULE_VERSION, THRESHOLDS.law[pollutant].daily, THRESHOLDS.eu2030[pollutant].daily, selection?.officialIds ?? null],
     );
     const [{ today }] = await rows<{ today: string }>(`SELECT (now() AT TIME ZONE 'Europe/Rome')::date AS today`);

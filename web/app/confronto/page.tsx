@@ -3,16 +3,34 @@ import { useMemo, useState } from "react";
 import { Chart, baseOption } from "@/components/Chart";
 import { Segmented, Status } from "@/components/ui";
 import { usePalette } from "@/components/theme";
+import { Ranking } from "@/components/Ranking";
 import { useLive } from "@/components/useLive";
 import {
   POLLUTANTS, POLLUTANT_LABEL, REGIME_LABEL, THRESHOLDS, TIER_LABEL, fmtDay, fmtValue,
   type Compare, type DayValue, type Pollutant, type Regime, type Tier, type WindowKey,
 } from "@/lib/domain";
 
+export default function Confronto() {
+  // Il grafico viene creato solo quando si apre: da chiuso non avrebbe larghezza.
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Ranking />
+      <details className="group mt-3" onToggle={(e) => setOpen(e.currentTarget.open)}>
+        <summary className="surface flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 text-sm font-semibold">
+          Andamento giorno per giorno tra comuni
+          <span aria-hidden className="text-muted group-open:rotate-45">+</span>
+        </summary>
+        {open ? <DayByDay /> : null}
+      </details>
+    </>
+  );
+}
+
 const placeColor = (palette: ReturnType<typeof usePalette>, id: string, all: { id: string }[]) =>
   palette.series[all.findIndex((p) => p.id === id) % palette.series.length];
 
-export default function Confronto() {
+function DayByDay() {
   const [pollutant, setPollutant] = useState<Pollutant>("pm10");
   const [window, setWindow] = useState<WindowKey>("30d");
   const [regime, setRegime] = useState<Regime>("law");
@@ -23,8 +41,6 @@ export default function Confronto() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">Confronto</h1>
-      <p className="mt-1 max-w-2xl text-base text-muted">Scegli i comuni e guarda chi ha registrato valori più alti, giorno per giorno.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Segmented label="Inquinante" value={pollutant} onChange={setPollutant} options={POLLUTANTS.map((p) => [p, POLLUTANT_LABEL[p]] as const)} />
         <Segmented label="Periodo" value={window} onChange={setWindow} options={[["7d", "7 g"], ["30d", "30 g"], ["90d", "90 g"], ["365d", "1 anno"]]} />

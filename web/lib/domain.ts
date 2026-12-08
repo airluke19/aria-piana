@@ -231,9 +231,18 @@ export interface Exceedances {
     year: number;
     stationId: string;
     name: string;
+    comune: string;
     validDays: number;
     mean: number;
     overLaw: number;
     overEu: number;
   }[];
+}
+
+export const atPlace = (name: string) => `${/^a/i.test(name) ? "ad" : "a"} ${name}`;
+
+/** Soglia sul giorno: il limite di legge dove esiste, altrimenti il valore UE 2030. */
+export function dailyThreshold(pollutant: Pollutant) {
+  const law = THRESHOLDS.law[pollutant].daily;
+  return law != null ? { value: law, name: "limite di legge" } : { value: THRESHOLDS.eu2030[pollutant].daily!, name: "soglia UE 2030" };
 }

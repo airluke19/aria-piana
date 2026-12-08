@@ -48,7 +48,7 @@ const MAIN = [
 ] as const;
 
 const MORE = [
-  { href: "/confronto", label: "Confronto", hint: "Comuni a confronto, giorno per giorno", icon: "compare" },
+  { href: "/confronto", label: "Confronto", hint: "Dove si è sforato di più", icon: "compare" },
   { href: "/metodo", label: "Metodo", hint: "Da dove vengono i dati e come sono calcolati", icon: "method" },
   { href: "/salute", label: "Stato dei dati", hint: "Ultimo aggiornamento di ogni sorgente", icon: "health" },
 ] as const;

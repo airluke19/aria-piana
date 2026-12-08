@@ -1,3 +1,6 @@
+import { CIVIC } from "@/lib/queries";
+
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Metodo · Aria Piana" };
 
 const SECTIONS: [string, string[]][] = [
@@ -6,31 +9,33 @@ const SECTIONS: [string, string[]][] = [
     "Certificati: l'archivio storico ARPAT a ciclo di validazione concluso, lo stesso usato per gli indicatori ufficiali. Sostituisce ogni altro valore per gli anni che copre.",
     "Provvisori: per gli anni non ancora in archivio, il bollettino giornaliero (PM10 e PM2.5) e la serie oraria in tempo reale (NO2), che ARPAT può ancora correggere.",
     "Gli orari ARPAT sono in ora solare (UTC+1).",
-    "Sensori di privati e meteo da modello sono disattivati perché non certificati.",
+    ...(CIVIC ? [] : ["Sensori di privati e meteo da modello sono disattivati perché non certificati."]),
     "Nessun dato proviene dai camini di inceneritori o fabbriche.",
   ]],
   ["Luoghi e stazioni", [
     "Sono coperti tutti i comuni delle province di Firenze, Pistoia e Prato. Solo alcuni hanno una centralina ARPAT.",
     "Per un comune senza centralina valgono quelle della sua zona omogenea, come definita da ARPAT: sono dati misurati altrove, con nome, comune e distanza indicati. Nessun valore è stimato o interpolato.",
-    "Un nodo civico va al luogo più vicino tra quelli il cui raggio lo contiene: Firenze, Prato e Pistoia 7 km, gli altri comuni 4 km. I nodi dichiarati interni sono scartati.",
-    "Ufficiale e civico non vengono mai mediati tra loro.",
+    ...(CIVIC ? [
+      "Un nodo civico va al luogo più vicino tra quelli il cui raggio lo contiene: Firenze, Prato e Pistoia 7 km, gli altri comuni 4 km. I nodi dichiarati interni sono scartati.",
+      "Ufficiale e civico non vengono mai mediati tra loro.",
+    ] : []),
   ]],
   ["Controlli qc-v1", [
     "Si applicano solo ai dati provvisori: i dati validati ARPAT non vengono filtrati né modificati.",
     "suspect: valore negativo; PM10 oltre 1000; PM2.5 maggiore di PM10 × 1,15 nello stesso istante (segnati entrambi).",
     "stuck: stesso valore per almeno 6 campioni consecutivi. Sulle serie arrotondate può colpire ore stabili a valori bassi.",
-    "humid_bias: umidità pari o superiore all'85% su un nodo civico. Il valore resta nelle medie.",
+    ...(CIVIC ? ["humid_bias: umidità pari o superiore all'85% su un nodo civico. Il valore resta nelle medie."] : []),
     "suspect e stuck sono esclusi dalle medie. Un dato mancante resta vuoto, mai zero.",
   ]],
   ["Medie", [
     "Giorno solare Europe/Rome, di 23 o 25 ore ai cambi dell'ora.",
-    "Serie orarie e civiche: media delle medie orarie. Copertura: ore con dato sul totale delle ore del giorno.",
+    "Serie orarie: media delle medie orarie. Copertura: ore con dato sul totale delle ore del giorno.",
     "Un giorno è valido con copertura di almeno il 75%.",
-    "La media di un luogo è la media delle sue stazioni valide dello stesso livello. Soglie ed eventi si leggono stazione per stazione.",
+    "La media di un comune è la media delle sue stazioni valide. Soglie ed eventi si leggono stazione per stazione.",
   ]],
   ["Eventi", [
-    "Ufficiale: media di una stazione oltre il limite di legge (PM10 50) o, entro la legge, oltre il valore UE 2030 sul giorno (PM10 45, PM2.5 25, NO2 50).",
-    "Civico: media di un nodo oltre il valore UE 2030. Episodio locale con almeno 2 nodi concordi nello stesso luogo, altrimenti nodo singolo.",
+    "Un evento: la media di una stazione oltre il limite di legge (PM10 50) o, entro la legge, oltre il valore UE 2030 sul giorno (PM10 45, PM2.5 25, NO2 50).",
+    ...(CIVIC ? ["Civico: media di un nodo oltre il valore UE 2030. Episodio locale con almeno 2 nodi concordi nello stesso luogo, altrimenti nodo singolo."] : []),
     "Gli ultimi 14 giorni ufficiali sono riletti a ogni raccolta: una correzione può modificare o togliere un evento.",
   ]],
   ["Soglie", [

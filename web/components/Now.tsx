@@ -1,15 +1,9 @@
 "use client";
 import { GUIDE } from "@/lib/guide";
 import {
-  POLLUTANTS, THRESHOLDS, fmtDay, fmtValue, pointName, validationLabel,
+  POLLUTANTS, dailyThreshold, fmtDay, fmtValue, pointName, validationLabel,
   type Overview, type Pollutant, type Station,
 } from "@/lib/domain";
-
-/** Soglia sul giorno: il limite di legge dove esiste, altrimenti il valore UE 2030. */
-function dailyThreshold(pollutant: Pollutant) {
-  const law = THRESHOLDS.law[pollutant].daily;
-  return law != null ? { value: law, name: "limite di legge" } : { value: THRESHOLDS.eu2030[pollutant].daily!, name: "soglia UE 2030" };
-}
 
 interface Reading {
   pollutant: Pollutant;
