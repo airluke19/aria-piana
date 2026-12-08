@@ -59,7 +59,7 @@ export function StationMap({
       const label = document.createElement("span");
       label.textContent = place.name;
       L.circleMarker([place.lat, place.lon], { radius: 16, color: palette.official, weight: 2, dashArray: "4 4", fillOpacity: 0, interactive: false })
-        .bindTooltip(label, { permanent: true, direction: "top" })
+        .bindTooltip(label, { permanent: true, direction: "bottom", offset: [0, 18] })
         .addTo(layer);
     }
     for (const s of stations) {
