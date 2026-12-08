@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #1d1d1f;
+  --color-muted: #66666b;
+  --color-hair: rgba(0, 0, 0, 0.06);
+  --color-official: #1f5673;
+  --color-civic: #8a5a0b;
+  --color-over: #b3261e;
+  /* Fondi pieni con testo bianco, uguali nei due temi. */
+  --color-brand: #17485f;
+  --color-calm: #0d6b57;
+  --color-alarm: #a8261d;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #101012;
+  --color-surface: #1c1c1e;
+  --color-ink: #f2f2f4;
+  --color-muted: #a1a1a8;
+  --color-hair: rgba(255, 255, 255, 0.1);
+  --color-official: #6fb3d6;
+  --color-civic: #d9a54c;
+  --color-over: #ff6f66;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+button, select, input { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-official); outline-offset: 2px; }
+
+@utility surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-hair);
+  border-radius: 26px;
+}
+
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(440px, 100%);
+  max-width: 100%;
+  border: 0;
+  border-left: 1px solid var(--color-hair);
+  border-radius: 28px 0 0 28px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.drawer::backdrop { background: rgba(0, 0, 0, 0.24); }
+@media (max-width: 639px) {
+  .drawer {
+    margin: auto 0 0 0;
+    width: 100%;
+    height: fit-content;
+    max-height: 80dvh;
+    border-left: 0;
+    border-top: 1px solid var(--color-hair);
+    border-radius: 28px 28px 0 0;
+  }
+}
+
+/* Le tessere della mappa sono chiare: nel tema scuro si invertono, i marcatori no. */
+:root[data-theme="dark"] .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+:root[data-theme="dark"] .leaflet-container { background: #1c1c1e; }
+:root[data-theme="dark"] .leaflet-container .leaflet-control-attribution,
+:root[data-theme="dark"] .leaflet-bar a,
+:root[data-theme="dark"] .leaflet-tooltip { background: #1c1c1e; color: #f2f2f4; border-color: rgba(255, 255, 255, 0.16); }
+.leaflet-container { font-family: var(--font-sans); }
+.leaflet-container.leaflet-container .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }

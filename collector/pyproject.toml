@@ -1,0 +1,17 @@
+[project]
+name = "aria-collector"
+version = "0.1.0"
+description = "Raccolta dati di Aria Piana"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = ["psycopg[binary]>=3.2", "tzdata"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
