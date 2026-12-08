@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { fmtStamp, fmtTime } from "@/lib/domain";
-import { STATIC, staticRead } from "@/lib/static";
+import { fmtTime } from "@/lib/domain";
 
 const EVERY = 60_000;
 
@@ -18,13 +17,6 @@ export function useLive<T>(url: string | null) {
     async function load() {
       last = Date.now();
       try {
-        if (STATIC) {
-          // Conta quando i dati sono stati generati, non quando vengono letti.
-          const data = (await staticRead(url!, abort.signal)) as T & { generatedAt: string };
-          const old = Date.now() - Date.parse(data.generatedAt) > 48 * 3600_000;
-          setState({ data, updatedAt: fmtStamp(data.generatedAt), error: old ? "aggiornamento automatico fermo" : null });
-          return;
-        }
         const response = await fetch(url!, { cache: "no-store", signal: abort.signal });
         if (!response.ok) throw new Error(`risposta ${response.status}`);
         const data = (await response.json()) as T;

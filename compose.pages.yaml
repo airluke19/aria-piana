@@ -1,7 +1,0 @@
-# Solo per la pubblicazione su GitHub Pages: l'archivio validato si legge da ./archivio.
-services:
-  collector:
-    environment:
-      ARPAT_ARCHIVE_DIR: /archivio
-    volumes:
-      - ./archivio:/archivio:ro

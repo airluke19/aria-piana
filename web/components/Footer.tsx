@@ -1,5 +1,3 @@
-import { STATIC } from "@/lib/static";
-
 const link = "underline underline-offset-2";
 
 /** Fonti, licenze e privacy: richiesti da chi fornisce dati e mappe. */
@@ -18,7 +16,7 @@ export function Footer() {
       </p>
       <p>
         Privacy: nessun cookie, nessuna statistica di visita. Tema e comune scelti restano solo nel tuo dispositivo. La mappa è
-        caricata dai server di OpenStreetMap{STATIC ? " e il sito è ospitato da GitHub" : ""}, che ricevono l&apos;indirizzo IP.
+        caricata dai server di OpenStreetMap, che ricevono l&apos;indirizzo IP.
       </p>
       <p>
         <a className={link} href="https://github.com/airluke19/aria-piana">Codice sorgente</a>, licenza MIT.

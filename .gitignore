@@ -5,6 +5,3 @@ next-env.d.ts
 *.tsbuildinfo
 __pycache__/
 .venv/
-web/out/
-web/public/data/
-archivio/

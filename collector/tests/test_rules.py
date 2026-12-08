@@ -1,4 +1,3 @@
-import json
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
@@ -236,16 +235,3 @@ def test_arpat_stations_by_province_or_zone():
     ], places)
     assert [(s["name"], s["place_id"], s["province_code"]) for s in found] == [
         ("PO-ROMA", "it-po-prato", "PO"), ("LU-X", None, "LU")]
-
-
-def test_archive_from_local_folder(tmp_path):
-    from types import SimpleNamespace
-
-    from aria.adapters.arpat_validato import sources
-
-    url = "https://www.arpat.toscana.it/app/uploads/2026/05/PO_DATI_QA_2025_CSV.zip"
-    (tmp_path / "manifest.json").write_text(json.dumps({"PO_2025.zip": url}))
-    (tmp_path / "PO_2025.zip").write_bytes(b"PK")
-    links, fetch = sources(None, SimpleNamespace(archive_dir=str(tmp_path)))
-    assert links == {("PO", 2025): url}
-    assert fetch("PO", 2025) == b"PK"

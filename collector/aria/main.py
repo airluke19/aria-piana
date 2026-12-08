@@ -28,7 +28,6 @@ class Settings:
     civic_interval: int
     history_from: int = 2018
     civic_enabled: bool = False
-    archive_dir: str = ""
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -40,7 +39,6 @@ class Settings:
             civic_interval=max(600, int(os.environ.get("CIVIC_INTERVAL_SECONDS", "600"))),
             history_from=int(os.environ.get("ARPAT_HISTORY_FROM") or 2018),
             civic_enabled=os.environ.get("CIVIC_ENABLED", "false").strip().lower() == "true",
-            archive_dir=os.environ.get("ARPAT_ARCHIVE_DIR", "").strip(),
         )
 
 

@@ -3,13 +3,6 @@
 Monitoraggio civico della qualità dell'aria per tutti i comuni delle province di Firenze, Pistoia e Prato (68).
 Valori in µg/m³, con finestra e sorgente. Nessun indice sintetico, nessun dato dai camini.
 
-## Sito pubblico
-
-https://airluke19.github.io/aria-piana/ è una copia fissa, rigenerata ogni giorno da
-`.github/workflows/pages.yml`. Il sito ARPAT rifiuta i server di GitHub (HTTP 403), quindi l'archivio validato
-viene letto dalla [release `archivio-arpat`](https://github.com/airluke19/aria-piana/releases/tag/archivio-arpat),
-copia non modificata degli originali: quando ARPAT valida un nuovo anno la release va aggiornata. GitHub sospende i lavori pianificati dopo 60 giorni senza attività nel repository.
-
 ## Avvio
 
 Servono Docker e Docker Compose.
