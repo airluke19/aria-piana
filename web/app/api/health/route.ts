@@ -30,10 +30,13 @@ export function GET() {
       }),
     );
     const [counts] = await rows<Health["counts"]>(
-      `SELECT (SELECT count(*)::int FROM measurements) AS measurements,
+      // Il conteggio esatto di milioni di righe richiede secondi: si usa la stima di Postgres.
+      // L'ultima misura si legge dall'indice, stazione per stazione.
+      `SELECT (SELECT greatest(reltuples, 0)::int FROM pg_class WHERE oid = 'measurements'::regclass) AS measurements,
               (SELECT count(*)::int FROM stations WHERE tier = 'official') AS official,
               (SELECT count(*)::int FROM stations WHERE tier = 'civic') AS civic,
-              (SELECT max(ts_utc) FROM measurements) AS "lastMeasurement"`,
+              (SELECT max(m.ts_utc) FROM stations s CROSS JOIN LATERAL (
+                 SELECT ts_utc FROM measurements WHERE station_id = s.id ORDER BY ts_utc DESC LIMIT 1) m) AS "lastMeasurement"`,
     );
     const body: Health = { ok: true, generatedAt: new Date().toISOString(), adapters, counts };
     return json(body);

@@ -23,6 +23,12 @@ export function GET(request: NextRequest) {
     const year = Number(asked || certified[0] || today.slice(0, 4));
     const ids = [...selection.officialIds, ...selection.civicIds];
 
+    const now = await rows<Overview["now"][number]>(
+      `SELECT station_id AS "stationId", substance, ts_utc AS ts, value, unit FROM latest_values
+       WHERE station_id = ANY($1) ORDER BY substance`,
+      [selection.officialIds],
+    );
+
     const [list, recent, summary, years, official, civic] = await Promise.all([
       stations(ids, pollutant, days, selection.place),
       // Ultimi 14 giorni validi di ogni inquinante, per il quadro in cima alla pagina.
@@ -61,6 +67,7 @@ export function GET(request: NextRequest) {
       pollutant, window, today, days, year,
       years: years.map((y) => y.year),
       stations: list,
+      now,
       recent,
       summary,
       runs: { official, civic },

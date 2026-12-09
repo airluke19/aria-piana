@@ -35,7 +35,7 @@ export default function Guida() {
       <section className="rounded-[28px] bg-brand px-5 py-7 text-white md:px-8">
         <h1 className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight md:text-4xl">Capire l&apos;aria che respiri</h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed">
-          Aria Piana mostra quanto inquinamento hanno misurato le centraline ARPAT nei comuni di Firenze, Pistoia e Prato,
+          Aria Piana mostra quanto inquinamento hanno misurato le centraline ARPAT in Toscana,
           e quante volte sono stati superati i limiti.
         </p>
         <ol className="mt-5 grid gap-4 md:grid-cols-3">

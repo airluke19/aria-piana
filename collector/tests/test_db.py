@@ -59,7 +59,7 @@ def test_raw_immutable_and_web_role_is_read_only(conn):
 
 def test_all_municipalities_seeded(conn):
     counts = dict(conn.execute("SELECT province_code, count(*) FROM places GROUP BY 1").fetchall())
-    assert counts == {"FI": 41, "PT": 20, "PO": 7}
+    assert counts == {"AR": 36, "FI": 41, "GR": 28, "LI": 19, "LU": 33, "MS": 17, "PI": 37, "PT": 20, "PO": 7, "SI": 35}
     assert conn.execute("SELECT count(*) FROM places WHERE zone IS NULL OR arpat_name IS NULL").fetchone()[0] == 0
     ids = {r[0] for r in conn.execute("SELECT id FROM places")}
     assert {"it-pt-montale", "it-po-montemurlo", "it-po-prato", "it-pt-pistoia"} <= ids

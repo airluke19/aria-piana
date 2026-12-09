@@ -13,7 +13,8 @@ const SECTIONS: [string, string[]][] = [
     "Nessun dato proviene dai camini di inceneritori o fabbriche.",
   ]],
   ["Luoghi e stazioni", [
-    "Sono coperti tutti i comuni delle province di Firenze, Pistoia e Prato. Solo alcuni hanno una centralina ARPAT.",
+    "Sono coperti tutti i comuni della Toscana. Solo alcuni hanno una centralina ARPAT; si usano quelle della rete regionale.",
+    "La sezione \"Adesso\" mostra l'ultimo valore orario pubblicato da ARPAT, così com'è: è provvisorio e non viene confrontato con soglie.",
     "Per un comune senza centralina valgono quelle della sua zona omogenea, come definita da ARPAT: sono dati misurati altrove, con nome, comune e distanza indicati. Nessun valore è stimato o interpolato.",
     ...(CIVIC ? [
       "Un nodo civico va al luogo più vicino tra quelli il cui raggio lo contiene: Firenze, Prato e Pistoia 7 km, gli altri comuni 4 km. I nodi dichiarati interni sono scartati.",

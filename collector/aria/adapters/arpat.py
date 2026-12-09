@@ -2,6 +2,7 @@
 
 PM10 e PM2.5: medie giornaliere del bollettino (/bollettini/banca_dati).
 NO2: serie oraria (/nrt/banca_dati). L'NO2 del bollettino è il massimo orario, non la media: non si usa.
+Ultimo valore orario di ogni sostanza: /nrt/ultimi_valori, in latest_values.
 Gli orari nrt non dichiarano il fuso: sono letti come ora solare (UTC+1).
 """
 from datetime import date, datetime, timedelta, timezone
@@ -14,7 +15,7 @@ BASE = "https://api.arpat.toscana.it/app/air/pub"
 SOLAR = timezone(timedelta(hours=1))
 DAILY = {"PM10": "pm10", "PM2.5": "pm25"}
 PROVINCES = {"PRATO": "PO", "PISTOIA": "PT", "FIRENZE": "FI", "LUCCA": "LU", "PISA": "PI", "AREZZO": "AR",
-             "SIENA": "SI"}
+             "SIENA": "SI", "LIVORNO": "LI", "GROSSETO": "GR", "MASSA CARRARA": "MS"}
 PAGE = 5000
 
 
@@ -53,6 +54,25 @@ def parse_hourly(items: list, station_id: str) -> list[tuple]:
     ]
 
 
+def parse_latest(items: list, codes: set[str]) -> list[tuple]:
+    """Righe (station_id, sostanza, ts_utc, valore, unità). Senza valore la riga si salta."""
+    rows = []
+    for i in items:
+        value = value_or_none(i.get("valore"))
+        if i["stazione"] in codes and value is not None:
+            ts = datetime.fromisoformat(i["data_ora_osservazione"]).replace(tzinfo=SOLAR)
+            rows.append((f"arpat-{i['stazione']}", i["inquinante"], ts, value, i["unita_di_misura"]))
+    return rows
+
+
+def _store_latest(conn, rows: list[tuple]) -> None:
+    with conn.transaction(), conn.cursor() as cur:
+        cur.execute("DELETE FROM latest_values")  # vale solo ciò che ARPAT pubblica adesso
+        cur.executemany(
+            """INSERT INTO latest_values (station_id, substance, ts_utc, value, unit) VALUES (%s, %s, %s, %s, %s)
+               ON CONFLICT (station_id, substance) DO NOTHING""", rows)
+
+
 def select_stations(items: list, places: list[tuple]) -> list[dict]:
     """Centraline della rete regionale dentro le province coperte o nelle zone omogenee dei loro comuni.
 
@@ -86,6 +106,7 @@ def run(conn, settings, since: date, history: bool) -> tuple[int, str]:
         for station in stations:
             db.upsert_station(conn, **station)
         codes = {s["name"] for s in stations}
+        _store_latest(conn, parse_latest(_items(conn, settings, "/nrt/ultimi_valori", {}), codes))
         window = {"startdate": since.isoformat()}
         for group in ([{"stazione": c} for c in sorted(codes)] if history else [{}]):
             daily = _items(conn, settings, "/bollettini/banca_dati", {**window, **group})

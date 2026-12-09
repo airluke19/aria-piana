@@ -20,7 +20,7 @@ export function GET(request: NextRequest) {
               count(*) FILTER (WHERE r.mean_ugm3 > $4::float8)::int AS "overEu"
        FROM station_rollups r JOIN stations s ON s.id = r.station_id
        WHERE s.tier = 'official' AND r.pollutant = $1 AND r.qc_status = 'valid' AND r.rule_version = $2
-         AND CASE WHEN $5::text[] IS NULL THEN s.province_code IN ('FI', 'PT', 'PO') ELSE s.id = ANY($5) END
+         AND ($5::text[] IS NULL OR s.id = ANY($5))
        GROUP BY s.id, 1 ORDER BY 1 DESC, 3`,
       [pollutant, RULE_VERSION, THRESHOLDS.law[pollutant].daily, THRESHOLDS.eu2030[pollutant].daily, selection?.officialIds ?? null],
     );

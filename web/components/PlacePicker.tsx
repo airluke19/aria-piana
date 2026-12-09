@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { Segmented } from "./ui";
 import { PROVINCE_LABEL, type Place, type Province } from "@/lib/domain";
 
 /** 16 px: sotto questa misura Safari su iPhone ingrandisce la pagina quando si tocca il campo. */
@@ -69,18 +68,20 @@ export function PlacePicker({
                 </li>
               ))
             ) : (
-              <li className="px-5 py-3 text-sm text-muted">Nessun comune di Firenze, Pistoia o Prato con questo nome.</li>
+              <li className="px-5 py-3 text-sm text-muted">Nessun comune toscano con questo nome.</li>
             )}
           </ul>
         ) : null}
       </form>
       <div className="flex flex-wrap items-center gap-2">
-        <Segmented
-          label="Provincia"
+        <select
+          aria-label="Provincia"
+          className={`${selectClass} text-ink`}
           value={province}
-          options={(Object.keys(PROVINCE_LABEL) as Province[]).map((p) => [p, PROVINCE_LABEL[p]] as const)}
-          onChange={(value) => onChange({ province: value, place: "" })}
-        />
+          onChange={(e) => onChange({ province: e.target.value as Province, place: "" })}
+        >
+          {(Object.keys(PROVINCE_LABEL) as Province[]).map((p) => <option key={p} value={p}>{PROVINCE_LABEL[p]}</option>)}
+        </select>
         <select aria-label="Comune" className={selectClass} value={place} onChange={(e) => onChange({ province, place: e.target.value })}>
           <option value="">Tutta la provincia di {PROVINCE_LABEL[province]}</option>
           {places.filter((p) => p.provinceCode === province).map((p) => (

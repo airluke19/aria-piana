@@ -41,7 +41,7 @@ export function Ranking() {
           Dove si è sforato di più?
         </h1>
         <p className="mt-2 max-w-2xl text-base leading-relaxed">
-          Le centraline di Firenze, Pistoia e Prato in classifica. Verde: entro il limite. Rosso: limite superato.
+          Le centraline di tutta la Toscana in classifica. Verde: entro il limite. Rosso: limite superato.
         </p>
       </section>
 

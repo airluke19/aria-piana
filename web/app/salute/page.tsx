@@ -37,7 +37,7 @@ export default function Salute() {
             ))}
           </div>
           <p className="surface mt-3 p-5 text-sm">
-            {data.counts.measurements.toLocaleString("it-IT")} misure · {data.counts.official} stazioni ufficiali ·{" "}
+            circa {data.counts.measurements.toLocaleString("it-IT")} misure · {data.counts.official} stazioni ufficiali ·{" "}
             {data.counts.civic} nodi civici
             {data.counts.lastMeasurement ? ` · ultima misura ${fmtStamp(data.counts.lastMeasurement)}` : ""}
           </p>

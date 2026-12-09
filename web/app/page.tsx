@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Chart, baseOption } from "@/components/Chart";
 import { Explain } from "@/components/Explain";
 import { PlacePicker, selectClass } from "@/components/PlacePicker";
+import { Live } from "@/components/Live";
 import { Now, readings } from "@/components/Now";
 import { ParticleScale } from "@/components/ParticleScale";
 import { GUIDE } from "@/lib/guide";
@@ -114,6 +115,7 @@ function Board({
         }}
       />
       <p className="mt-3 max-w-3xl text-sm text-muted">{intro(data)}</p>
+      <Live data={data} />
 
       <section className="surface mt-3 p-3 md:p-5" aria-labelledby="sforamenti">
         <div className="flex flex-wrap items-center justify-between gap-2 px-2">

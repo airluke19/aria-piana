@@ -52,8 +52,17 @@ export interface DayValue {
   status: "valid" | "low_coverage";
 }
 
-export type Province = "PO" | "PT" | "FI";
-export const PROVINCE_LABEL: Record<Province, string> = { PO: "Prato", PT: "Pistoia", FI: "Firenze" };
+export type Province = "AR" | "FI" | "GR" | "LI" | "LU" | "MS" | "PI" | "PT" | "PO" | "SI";
+export const PROVINCE_LABEL: Record<Province, string> = {
+  AR: "Arezzo", FI: "Firenze", GR: "Grosseto", LI: "Livorno", LU: "Lucca",
+  MS: "Massa-Carrara", PI: "Pisa", PT: "Pistoia", PO: "Prato", SI: "Siena",
+};
+
+/** Nomi delle sostanze nei valori orari; le sigle non elencate restano come le pubblica ARPAT. */
+export const SUBSTANCE_LABEL: Record<string, string> = {
+  PM10: "PM10", "PM2.5": "PM2.5", NO2: "NO2", O3: "Ozono", CO: "Monossido di carbonio",
+  SO2: "Biossido di zolfo", H2S: "Idrogeno solforato", BENZENE: "Benzene",
+};
 export const POLLUTANT_PLAIN: Record<Pollutant, string> = {
   pm10: "Polveri PM10",
   pm25: "Polveri fini PM2.5",
@@ -147,6 +156,7 @@ export interface Place {
 }
 
 export interface Overview {
+  now: { stationId: string; substance: string; ts: string; value: number; unit: string }[];
   generatedAt: string;
   places: Place[];
   province: Province;

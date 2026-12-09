@@ -1,6 +1,6 @@
 # Aria Piana
 
-Monitoraggio civico della qualità dell'aria per tutti i comuni delle province di Firenze, Pistoia e Prato (68).
+Monitoraggio civico della qualità dell'aria per tutti i 273 comuni della Toscana.
 Valori in µg/m³, con finestra e sorgente. Nessun indice sintetico, nessun dato dai camini.
 
 ## Avvio
@@ -66,7 +66,7 @@ Solo inserimento. Correzioni e cancellazioni si fanno nel database (`docker comp
 
 | Percorso | Parametri |
 |---|---|
-| `GET /api/overview` | `province` (`FI`, `PT`, `PO`) o `place`, `year`, `pollutant` (`pm10`, `pm25`, `no2`), `window` (`7d`, `30d`, `90d`, `365d`) |
+| `GET /api/overview` | `province` (sigla toscana) o `place`, `year`, `pollutant` (`pm10`, `pm25`, `no2`), `window` (`7d`, `30d`, `90d`, `365d`) |
 | `GET /api/exceedances` | `pollutant`, `province` o `place`: giorni oltre soglia e media annua per anno e stazione |
 | `GET /api/timeline` | `province` o `place`, `year`, `pollutant`, `type` (`sforamento`, `superamento_legge`, `sopra_ue2030`, `episodio_locale`, `nodo_singolo`, `documento`) |
 | `GET /api/compare` | `places` (separati da virgola), `pollutant`, `window` |

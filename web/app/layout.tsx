@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Aria Piana",
-  description: "Qualità dell'aria nei comuni di Firenze, Pistoia e Prato con i dati ARPAT Toscana.",
+  description: "Qualità dell'aria in tutti i comuni della Toscana con i dati ARPAT Toscana.",
 };
 
 export const viewport: Viewport = {

@@ -235,3 +235,16 @@ def test_arpat_stations_by_province_or_zone():
     ], places)
     assert [(s["name"], s["place_id"], s["province_code"]) for s in found] == [
         ("PO-ROMA", "it-po-prato", "PO"), ("LU-X", None, "LU")]
+
+
+def test_latest_values_keep_only_known_stations_with_a_value():
+    items = [
+        {"data_ora_osservazione": "2026-12-08T23:00", "stazione": "PO-ROMA", "inquinante": "NO2", "valore": 33,
+         "unita_di_misura": "µg/m3"},
+        {"data_ora_osservazione": "2026-12-08T23:00", "stazione": "PO-ROMA", "inquinante": "O3", "valore": None,
+         "unita_di_misura": "µg/m3"},
+        {"data_ora_osservazione": "2026-12-08T23:00", "stazione": "XX-ALTRA", "inquinante": "NO2", "valore": 1,
+         "unita_di_misura": "µg/m3"},
+    ]
+    rows = arpat.parse_latest(items, {"PO-ROMA"})
+    assert rows == [("arpat-PO-ROMA", "NO2", datetime(2026, 12, 8, 22, tzinfo=timezone.utc), 33.0, "µg/m3")]
